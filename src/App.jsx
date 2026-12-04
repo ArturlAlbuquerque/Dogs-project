@@ -1,30 +1,24 @@
-import React from 'react';
-import Slide from './Slide';
+import { Routes, Route } from 'react-router';
+import Produtos from './Components/Produtos';
+import Header from './Components/Header';
+import Footer from './Components/Footer';
+import Contato from './Components/Contato';
+import Produto from './Components/Produto';
 
 const App = () => {
-  const slides = [
-    {
-      id: 1,
-      title: 'Slide 1',
-      description: 'This is the first slide',
-    },
-    {
-      id: 2,
-      title: 'Slide 2',
-      description: 'This is the second slide',
-    },
-    {
-      id: 3,
-      title: 'Slide 3',
-      description: 'This is the third slide',
-    },
-  ];
-
   return (
-    <>
-      <Slide slides={slides} />
-    </>
-  )
+    <div className="App">
+      <Header />
+      <div className="content">
+        <Routes>
+          <Route path="/" element={<Produtos />} />
+          <Route path="/produto/:id" element={<Produto />} />
+          <Route path="/contato" element={<Contato />} />
+        </Routes>
+      </div>
+      <Footer />
+    </div>
+  );
 };
 
 export default App;
