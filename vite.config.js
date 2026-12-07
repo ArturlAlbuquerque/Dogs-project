@@ -4,6 +4,6 @@ import svgr from '@depup/vite-plugin-svgr';
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/reactRouter-task/',
+  base: '/Dogs-project/',
   plugins: [react(), svgr()],
 });
