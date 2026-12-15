@@ -5,7 +5,7 @@ import Dogs from '../Assets/dogs.svg?react';
 import { UserContext } from '../../UserContext';
 
 const Header = () => {
-  const { data } = React.use(UserContext);
+  const { data, userLogout } = React.use(UserContext);
 
   return (
     <header className={style.header}>
@@ -14,9 +14,12 @@ const Header = () => {
           <Dogs />
         </Link>
         {data ? (
-          <Link to="/conta" className={style.login} aria-label="Dogs - Conta">
-            {data.nome}
-          </Link>
+          <>
+            <Link to="/conta" className={style.login} aria-label="Dogs - Conta">
+              {data.nome}
+            </Link>
+            <button onClick={userLogout}>Sair</button>
+          </>
         ) : (
           <Link to="/login" className={style.login} aria-label="Dogs - Login">
             Login / Criar

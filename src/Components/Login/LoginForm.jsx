@@ -9,16 +9,12 @@ const LoginForm = () => {
   const username = useForm();
   const password = useForm();
 
-  const { userLogin } = React.use(UserContext);
+  const { userLogin, loading, error } = React.use(UserContext);
 
   async function HandleSubmit(event) {
     event.preventDefault();
     if (username.validate() && password.validate()) {
-      try {
-        userLogin(username.value, password.value);
-      } catch (error) {
-        console.error('Erro na requisição:', error);
-      }
+      userLogin(username.value, password.value);
     }
   }
 
@@ -28,7 +24,13 @@ const LoginForm = () => {
       <form action="" onSubmit={HandleSubmit}>
         <Input label="Usuário" type="text" name="username" {...username} />
         <Input label="Senha" type="password" name="password" {...password} />
-        <Button>Entrar</Button>
+        {loading ? (
+          <Button disabled>Carregando</Button>
+        ) : (
+          <Button>Entrar</Button>
+        )}
+
+        {error && <p>{error}</p>}
       </form>
       <Link to="/login/criar">Cadastro</Link>
       <Link to="/login/perdeu">Perdeu a Senha?</Link>
