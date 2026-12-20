@@ -10,8 +10,6 @@ import styles from './Login.module.css';
 const Login = () => {
   const { login } = React.use(UserContext);
 
-  console.log('Estado do login:', login);
-
   if (login === true) return <Navigate to="/conta" />;
 
   return (
