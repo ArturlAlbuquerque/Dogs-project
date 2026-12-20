@@ -18,7 +18,6 @@ const Header = () => {
             <Link to="/conta" className={style.login} aria-label="Dogs - Conta">
               {data.nome}
             </Link>
-            <button onClick={userLogout}>Sair</button>
           </>
         ) : (
           <Link to="/login" className={style.login} aria-label="Dogs - Login">
