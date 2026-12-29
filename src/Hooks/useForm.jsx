@@ -12,6 +12,11 @@ const types = {
     message:
       'A senha deve ter no mínimo 8 caracteres, incluindo maiúscula, minúscula, número e caractere especial.',
   },
+  number: {
+    regex:
+      /^\d+$/,
+      message: 'Utilize números apenas.'
+  }
 };
 
 const useForm = (type) => {
